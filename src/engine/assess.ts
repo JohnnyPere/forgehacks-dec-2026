@@ -7,7 +7,7 @@ export type AssessReason = 'withdrawn' | 'unchanged' | 'moved' | 'missing' | 'ch
 export interface Assessment {
   status: Status;
   reason: AssessReason;
-  /** The unchanged sentence, or for an expired claim the closest one, for context only. */
+  /** The unchanged sentence, the withdrawal notice, or for an expired claim the closest sentence, for context only. */
   sentence: Sentence | null;
 }
 
@@ -21,8 +21,9 @@ export interface Assessment {
 export function assess(support: Sentence, revised: Report): Assessment {
   const sections = revised.sections.filter((section) => section.id === support.section);
 
-  if (sections.some((section) => section.withdrawn)) {
-    return { status: 'CANNOT ASSESS', reason: 'withdrawn', sentence: null };
+  const withdrawn = sections.find((section) => section.withdrawn);
+  if (withdrawn) {
+    return { status: 'CANNOT ASSESS', reason: 'withdrawn', sentence: withdrawn.sentences[0] ?? null };
   }
   const same = findSentence(support.text, revised, support.section);
   if (same) {

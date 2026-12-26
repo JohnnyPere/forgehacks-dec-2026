@@ -49,7 +49,7 @@ function verdict(item: ReviewedClaim): { status: string; tone: string; reason: s
     case 'moved':
       return { status: 'SURVIVING', tone: 'good', reason: `Support unchanged. The sentence moved from ${section} to ${assessment.sentence?.section ? `§${assessment.sentence.section}` : 'the introduction'}.`, extra: null };
     case 'withdrawn':
-      return { status: 'CANNOT ASSESS', tone: 'unknown', reason: `The city withdrew ${section}. The support is gone, but nothing contradicts the claim.`, extra: null };
+      return { status: 'CANNOT ASSESS', tone: 'unknown', reason: `The city withdrew ${section}. The support is gone, but nothing contradicts the claim.`, extra: assessment.sentence && labelled(`${section} now says only`, assessment.sentence.text) };
     case 'missing':
       return { status: 'CANNOT ASSESS', tone: 'unknown', reason: `${section} is no longer in the report, so there is nothing to compare.`, extra: null };
     case 'changed':
