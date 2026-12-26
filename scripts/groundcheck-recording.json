@@ -1,0 +1,47 @@
+{
+  "kind": "recorded-extraction",
+  "provider": "Adaption",
+  "endpoint": "POST /api/v1/chat/completions",
+  "requestedModel": "qwen3.5-397b",
+  "model": "qwen3.5-397b",
+  "requestedAt": "2026-12-26T22:54:17.920Z",
+  "durationMs": 17944,
+  "responseId": "chatcmpl-8fd3a27a658cdb49",
+  "schemaEnforced": true,
+  "usage": {
+    "prompt_tokens": 292,
+    "completion_tokens": 1878,
+    "total_tokens": 2170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1725
+    }
+  },
+  "input": {
+    "instructions": "You copy data out of a summary. The user message is an AI-written summary with numbered claims. Each claim is followed by the source quotation that the summary cites for it. Return every claim in order, with its text and its cited quotation. Copy both character for character, without the number, the word Source or the outer quotation marks. Do not correct, check, shorten, merge, add or drop anything, even if a claim or a quotation looks wrong. Reply with JSON only, in this form: {\"claims\":[{\"claim\":\"...\",\"quote\":\"...\"}]}",
+    "summary": "AI summary of the Maplewood Winter Services Update\n\n1. Crews cleared 412 km of arterial roads within 12 hours of the storm.\nSource: \"Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.\"\n\n2. The city reduced road salt use by 18 percent compared with last winter.\nSource: \"The city reduced road salt use by 18 percent compared with last winter.\"\n\n3. The overnight parking ban pilot cut noise complaints by a third.\nSource: \"The overnight parking ban pilot cut noise complaints by a third.\"\n\n4. The report guarantees every residential street will be plowed within 6 hours.\nSource: \"The city guarantees plowing within 6 hours.\"\n"
+  },
+  "rawOutput": "{\"claims\":[{\"claim\":\"Crews cleared 412 km of arterial roads within 12 hours of the storm.\",\"quote\":\"Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.\"},{\"claim\":\"The city reduced road salt use by 18 percent compared with last winter.\",\"quote\":\"The city reduced road salt use by 18 percent compared with last winter.\"},{\"claim\":\"The overnight parking ban pilot cut noise complaints by a third.\",\"quote\":\"The overnight parking ban pilot cut noise complaints by a third.\"},{\"claim\":\"The report guarantees every residential street will be plowed within 6 hours.\",\"quote\":\"The city guarantees plowing within 6 hours.\"}]}",
+  "output": {
+    "claims": [
+      {
+        "claim": "Crews cleared 412 km of arterial roads within 12 hours of the storm.",
+        "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      {
+        "claim": "The city reduced road salt use by 18 percent compared with last winter.",
+        "quote": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      {
+        "claim": "The overnight parking ban pilot cut noise complaints by a third.",
+        "quote": "The overnight parking ban pilot cut noise complaints by a third."
+      },
+      {
+        "claim": "The report guarantees every residential street will be plowed within 6 hours.",
+        "quote": "The city guarantees plowing within 6 hours."
+      }
+    ]
+  }
+}
