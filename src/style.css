@@ -52,7 +52,6 @@ h2 { font-size: 1.15rem; line-height: 1.25; }
 .number { font: 700 1.1rem/1 var(--serif); min-width: 1ch; }
 .status { padding: .2rem .55rem; border-radius: .25rem; background: var(--tone); color: #fff; font-size: .85rem; letter-spacing: .02em; }
 .claim { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
-.expired .claim, .rejected .claim { text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--tone); }
 .reason { color: var(--tone); font-size: .95rem; }
 .label { font-size: .8rem; color: var(--soft); }
 blockquote { font: 1rem/1.4 var(--serif); }
@@ -88,7 +87,10 @@ footer { margin-top: 2rem; color: var(--soft); font-size: .9rem; }
 @media (min-width: 42rem) {
   main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .boards { grid-template-columns: 1fr 1fr; }
-  .report { position: sticky; top: 4.2rem; align-self: start; max-height: calc(100dvh - 5rem); overflow: auto; }
+}
+/* Only where the whole report fits, so it never needs its own scrollbar. */
+@media (min-width: 42rem) and (min-height: 50rem) {
+  .report { position: sticky; top: 4.2rem; align-self: start; }
 }
 /* A phone held sideways: keep the first claims and the report in one view. */
 @media (min-width: 42rem) and (max-height: 30rem) {

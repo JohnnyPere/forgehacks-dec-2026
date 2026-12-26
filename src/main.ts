@@ -73,7 +73,7 @@ function card(item: ReviewedClaim, index: number): HTMLElement {
     h('div', { class: 'card-head' }, h('span', { class: 'number' }, String(index + 1)), h('strong', { class: 'status' }, status)),
     h('p', { class: 'claim' }, item.claim),
     h('p', { class: 'reason' }, reason),
-    labelled('Quote the summary cites', item.quote),
+    item.quote === item.claim ? h('p', { class: 'label' }, 'The summary cites this same sentence as its quote.') : labelled('Quote the summary cites', item.quote),
     extra,
     view === 'original' && verified && h('button', { class: 'link', type: 'button', click: () => point(index) }, 'Show it in the report'),
   );
@@ -141,7 +141,7 @@ function renderReport() {
   const title = h('h2', { id: 'report-title' }, VIEWS[view].title);
   if (view === 'original') {
     const items = review(extraction.claims, original, null);
-    report.replaceChildren(title, readable(items), h('button', { class: 'primary', type: 'button', click: () => select('corrected') }, 'Publish the correction'));
+    report.replaceChildren(title, h('button', { class: 'primary', type: 'button', click: () => select('corrected') }, 'Publish the correction'), readable(items));
     return;
   }
   const box = h('textarea', { id: 'revised', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-describedby': 'revised-help' });
