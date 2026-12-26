@@ -24,7 +24,7 @@ export interface Report {
 }
 
 const HEADING = /^[ \t]*§[ \t]*(\d+)\b[ \t]*(.*)$/;
-const WITHDRAWN = /^This section (?:was|is|has been) withdrawn\b[^.!?]*\.?$/;
+const WITHDRAWN = /^(?:This section (?:was|is|has been) )?(?:withdrawn|retracted|removed|deleted)\b[^.!?]*\.?$/i;
 /** Abbreviations that end in a period without ending the sentence. */
 const ABBREVIATION = /(?:^|[\s("'])(?:approx|e\.g|i\.e|vs|Dr|Mr|Mrs|Ms|No)\.$/;
 

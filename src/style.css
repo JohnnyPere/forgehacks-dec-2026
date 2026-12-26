@@ -1,0 +1,111 @@
+:root {
+  --paper: #f3f5f4;
+  --sheet: #ffffff;
+  --ink: #16302b;
+  --soft: #50645f;
+  --line: #cfd8d5;
+  --good: #17653f;
+  --expired: #a62b17;
+  --unknown: #5b4a8a;
+  --rejected: #33413e;
+  --marker: #ffe08a;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Noto Serif', serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.45 var(--sans); }
+#app { max-width: 74rem; margin: 0 auto; padding: 0 max(1rem, env(safe-area-inset-left)) 3rem; }
+h1, h2, p, blockquote { margin: 0; }
+h1, h2 { text-wrap: balance; }
+button, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--unknown); outline-offset: 2px; }
+
+header { padding: 1rem 0 1.25rem; display: grid; gap: .5rem; }
+.brand { font-weight: 700; letter-spacing: -.01em; }
+.brand::before { content: '✓'; display: inline-grid; place-items: center; width: 1.3em; height: 1.3em; margin-right: .4em; border-radius: .25em; background: var(--ink); color: var(--marker); font-size: .9em; }
+h1 { font: 700 clamp(1.65rem, 4.4vw, 2.9rem)/1.1 var(--serif); letter-spacing: -.015em; max-width: 24ch; }
+.lede { max-width: 62ch; color: var(--soft); }
+
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: .5rem 0; background: var(--paper); border-bottom: 2px solid var(--ink); }
+.tabs { display: flex; border: 1.5px solid var(--ink); border-radius: .4rem; overflow: hidden; }
+.tabs button { min-height: 2.6rem; padding: .3rem .8rem; border: 0; background: var(--sheet); font-weight: 600; cursor: pointer; }
+.tabs button + button { border-left: 1.5px solid var(--ink); }
+.tabs button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.tabs button:focus-visible { outline-offset: -4px; }
+.tally { font-weight: 600; }
+
+main { display: grid; gap: 1.5rem; padding-top: 1rem; }
+.panel { min-width: 0; display: grid; gap: .6rem; align-content: start; }
+h2 { font-size: 1.15rem; line-height: 1.25; }
+.provenance, .limit { font-size: .9rem; color: var(--soft); }
+.provenance strong { color: var(--ink); }
+.stand-in { padding: .5rem .7rem; border: 1.5px dashed var(--expired); }
+.limit { padding-left: .6rem; border-left: 3px solid var(--marker); }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.card { --tone: var(--rejected); display: grid; gap: .5rem; padding: .8rem .9rem .9rem; background: var(--sheet); border: 1px solid var(--line); border-radius: .5rem; }
+.card.good { --tone: var(--good); }
+.card.expired { --tone: var(--expired); border-color: var(--expired); }
+.card.unknown { --tone: var(--unknown); border: 1.5px dashed var(--unknown); }
+.card-head { display: flex; align-items: center; gap: .6rem; }
+.number { font: 700 1.1rem/1 var(--serif); min-width: 1ch; }
+.status { padding: .2rem .55rem; border-radius: .25rem; background: var(--tone); color: #fff; font-size: .85rem; letter-spacing: .02em; }
+.claim { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
+.reason { color: var(--tone); font-size: .95rem; }
+.label { font-size: .8rem; color: var(--soft); }
+blockquote { font: 1rem/1.4 var(--serif); }
+mark { background: var(--marker); color: inherit; padding: .05em .12em; }
+.link { justify-self: start; min-height: 2.4rem; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; font-weight: 600; cursor: pointer; }
+.link[hidden] { display: none; }
+
+.report-text, textarea { font: 1rem/1.5 var(--serif); background: var(--sheet); border: 1px solid var(--line); border-radius: .5rem; padding: .9rem 1rem; }
+.report-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.report-text sup { font: 600 .7rem/1 var(--sans); margin-left: .35em; white-space: nowrap; }
+.report-text mark { scroll-margin: 5rem; }
+.pointed { outline: 3px solid var(--ink); }
+textarea { width: 100%; min-height: 16rem; resize: vertical; border: 1.5px solid var(--ink); display: block; }
+.report label { font-size: .9rem; color: var(--soft); }
+.primary { min-height: 3rem; padding: .6rem 1.2rem; border: 0; border-radius: .4rem; background: var(--ink); color: #fff; font-weight: 700; cursor: pointer; justify-self: start; }
+
+.scores { margin-top: 2.5rem; padding-top: 1rem; border-top: 2px solid var(--ink); display: grid; gap: .8rem; }
+.scores h2 { font: 700 1.5rem/1.2 var(--serif); }
+.scores > p { max-width: 68ch; color: var(--soft); }
+.boards { display: grid; gap: 1.25rem 2.5rem; }
+table { width: 100%; border-collapse: collapse; align-self: start; }
+caption { text-align: left; font-weight: 700; padding-bottom: .3rem; }
+th, td { text-align: left; font-weight: 400; padding: .45rem .6rem .45rem 0; border-top: 1px solid var(--line); vertical-align: baseline; }
+td { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td b { font-size: 1.25rem; }
+.target { color: var(--good); font-size: .85rem; padding-right: 0; }
+.missed, .missed .target { color: var(--expired); font-weight: 700; }
+.case-id { display: inline-block; min-width: 2.4em; font-weight: 700; }
+.cases { font-size: .9rem; }
+summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
+footer { margin-top: 2rem; color: var(--soft); font-size: .9rem; }
+
+@media (min-width: 42rem) {
+  main { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .boards { grid-template-columns: 1fr 1fr; }
+}
+/* Only where the whole report fits, so it never needs its own scrollbar. */
+@media (min-width: 42rem) and (min-height: 50rem) {
+  .report { position: sticky; top: 4.2rem; align-self: start; }
+}
+/* A phone held sideways: keep the first claims and the report in one view. */
+@media (min-width: 42rem) and (max-height: 30rem) {
+  header { padding: .6rem 0 .7rem; gap: .3rem; }
+  h1 { max-width: none; font-size: 1.6rem; }
+  .lede { font-size: .95rem; }
+  .tabs button { min-height: 2.4rem; }
+}
+@media (max-width: 30rem) {
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; padding: .3rem .4rem; }
+  .cases .target { display: none; }
+  .cases td { white-space: normal; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changed .status { animation: land .45s cubic-bezier(.2, .9, .3, 1); }
+  @keyframes land { from { transform: scale(1.35); opacity: 0; } }
+}
