@@ -1,0 +1,23 @@
+{
+  "name": "groundcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Checks an AI summary's cited quotes against the source, then shows which conclusions a correction expires.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
