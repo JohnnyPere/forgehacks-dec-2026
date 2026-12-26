@@ -61,7 +61,7 @@ mark { background: var(--marker); color: inherit; padding: .05em .12em; }
 
 .report-text, textarea { font: 1rem/1.5 var(--serif); background: var(--sheet); border: 1px solid var(--line); border-radius: .5rem; padding: .9rem 1rem; }
 .report-text { white-space: pre-wrap; overflow-wrap: anywhere; }
-.report-text sup { font: 600 .7rem/1 var(--sans); margin-left: .35em; }
+.report-text sup { font: 600 .7rem/1 var(--sans); margin-left: .35em; white-space: nowrap; }
 .report-text mark { scroll-margin: 5rem; }
 .pointed { outline: 3px solid var(--ink); }
 textarea { width: 100%; min-height: 16rem; resize: vertical; border: 1.5px solid var(--ink); display: block; }

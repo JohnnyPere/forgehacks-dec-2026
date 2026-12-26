@@ -103,7 +103,8 @@ function point(index: number) {
 }
 
 const tally = h('p', { class: 'tally', 'aria-live': 'polite' });
-const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Report version' });
+const tabButtons = Object.fromEntries((Object.keys(VIEWS) as View[]).map((v) => [v, h('button', { type: 'button', click: () => select(v) }, VIEWS[v].tab)])) as Record<View, HTMLButtonElement>;
+const tabs = h('div', { class: 'tabs', role: 'group', 'aria-label': 'Report version' }, ...Object.values(tabButtons));
 const cards = h('ol', { class: 'cards' });
 const limit = h('p', { class: 'limit' });
 const report = h('section', { class: 'panel report', 'aria-labelledby': 'report-title' });
@@ -113,6 +114,8 @@ function select(next: View) {
   text = VIEWS[next].text;
   renderReport();
   render();
+  // The button that was pressed may be gone, so keep keyboard users in place.
+  tabButtons[next].focus({ preventScroll: true });
 }
 
 function render() {
@@ -129,12 +132,9 @@ function render() {
       ? "QUOTE VERIFIED means this exact sentence is in the report. It doesn't mean the sentence supports the claim."
       : "SURVIVING means the quoted support is unchanged, not that the claim is true. EXPIRED means review it again, not that it's false.";
 
-  tabs.replaceChildren(
-    ...(Object.keys(VIEWS) as View[]).map((v) => h('button', { type: 'button', 'aria-pressed': String(v === view), click: () => select(v) }, VIEWS[v].tab)),
-  );
+  for (const [v, button] of Object.entries(tabButtons)) button.setAttribute('aria-pressed', String(v === view));
   const undo = document.getElementById('undo');
   if (undo) undo.hidden = text === VIEWS[view].text;
-  return items;
 }
 
 function renderReport() {
