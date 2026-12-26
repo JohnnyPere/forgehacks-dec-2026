@@ -24,7 +24,12 @@ export interface Report {
 }
 
 const HEADING = /^[ \t]*§[ \t]*(\d+)\b[ \t]*(.*)$/;
-const WITHDRAWN = /^(?:This section (?:was|is|has been) )?(?:withdrawn|retracted|removed|deleted)\b[^.!?]*\.?$/i;
+/**
+ * "This section was withdrawn…", or a bare notice such as "Retracted." or
+ * "Removed pending review". Anything looser would swallow real sentences like
+ * "Removed snow filled 40 trucks." and hide a change that should expire a claim.
+ */
+const WITHDRAWN = /^(?:This section (?:was|is|has been) (?:withdrawn|retracted|removed|deleted)\b[^.!?]*|(?:withdrawn|retracted|removed|deleted)(?: pending [^.!?]*)?)\.?$/i;
 /** Abbreviations that end in a period without ending the sentence. */
 const ABBREVIATION = /(?:^|[\s("'])(?:approx|e\.g|i\.e|vs|Dr|Mr|Mrs|Ms|No)\.$/;
 

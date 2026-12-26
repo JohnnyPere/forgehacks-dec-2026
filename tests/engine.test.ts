@@ -97,7 +97,7 @@ describe('reading reports', () => {
   it.each(['Withdrawn.', 'This section has been retracted.', 'Removed pending review', 'This section was withdrawn on December 20.'])('treats "%s" as a withdrawn section', (notice) => {
     expect(parseReport(`§5 Pilot programs\n${notice}`).sections[0]!.withdrawn).toBe(true);
   });
-  it.each(['Removed snow filled 40 trucks. Crews worked nights.', 'The pilot was withdrawn.'])('keeps "%s" as ordinary text', (body) => {
+  it.each(['Removed snow filled 40 trucks. Crews worked nights.', 'Removed snow filled 40 trucks.', 'Deleted routes return in spring.', 'The pilot was withdrawn.'])('keeps "%s" as ordinary text', (body) => {
     expect(parseReport(`§5 Pilot programs\n${body}`).sections[0]!.withdrawn).toBe(false);
   });
   it('handles an empty report', () => {
