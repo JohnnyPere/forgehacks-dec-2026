@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SUMMARY } from '../src/data';
-import { loadRecording, readSummary, standIn, type Claim } from '../src/engine';
+import { loadRecording, readSummary, type Claim } from '../src/engine';
 
 const KEY = 'test-key-that-must-never-leak';
 type Reply = (post: { response_format?: unknown }) => { status?: number; content?: string; finish?: string };
@@ -109,12 +109,15 @@ describe('recording', () => {
     expect(/const SUMMARY = `([\s\S]*?)`;/.exec(script)?.[1]).toBe(SUMMARY);
   });
   it('accepts only a complete run on this summary', () => {
-    expect(loadRecording(real, SUMMARY)).toMatchObject({ recorded: true, model: 'm' });
+    expect(loadRecording(real, SUMMARY)).toMatchObject({ model: 'm' });
     for (const bad of [null, { ...real, kind: 'failed-run' }, { ...real, model: null }, { ...real, requestedAt: 'today' }, { ...real, input: { summary: 'other' } }, { ...real, rawOutput: '{"claims":[]}' }]) {
       expect(() => loadRecording(bad, SUMMARY)).toThrow();
     }
   });
-  it('never labels the stand-in as recorded', () => {
-    expect(standIn(SUMMARY)).toMatchObject({ recorded: false, model: null, requestedAt: null });
+  it('loads the committed run, made with this script\'s own instructions', () => {
+    const run = JSON.parse(readFileSync('scripts/groundcheck-recording.json', 'utf8'));
+    expect(loadRecording(run, SUMMARY)).toEqual({ model: 'qwen3.5-397b', requestedAt: '2026-12-26T22:54:17.920Z', claims: readSummary(SUMMARY) });
+    const lines = [...readFileSync('scripts/groundcheck-extract.mjs', 'utf8').split('const INSTRUCTIONS')[1]!.split('].join')[0]!.matchAll(/^  '(.+)',$/gm)];
+    expect(run.input.instructions).toBe(lines.map((m) => m[1]).join(' '));
   });
 });
