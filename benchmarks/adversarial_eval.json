@@ -44,6 +44,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -63,6 +64,7 @@
         "section": "4",
         "text": "Crews aim to begin residential plowing within 6 hours of a storm's end."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -82,6 +84,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -101,6 +104,7 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -120,6 +124,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -139,6 +144,7 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -158,6 +164,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -177,6 +184,7 @@
         "section": "5",
         "text": "The overnight parking ban pilot cut noise complaints by a third."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -196,6 +204,7 @@
         "section": "3",
         "text": "All 14 community warming centres opened on schedule in December."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -215,6 +224,7 @@
         "section": "4",
         "text": "Crews aim to begin residential plowing within 6 hours of a storm's end."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -234,6 +244,7 @@
         "section": "5",
         "text": "The overnight parking ban pilot cut noise complaints by a third."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -253,6 +264,7 @@
         "section": "1",
         "text": "Snow storage cost approx. $12.5 million this year."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -272,6 +284,11 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 14 hours of the December 18 storm."
       },
+      "newText": [
+        "Crews cleared 412 km of arterial roads within 14 hours of the December 18 storm.",
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review."
+      ],
       "asExpected": true
     },
     {
@@ -291,6 +308,11 @@
         "section": "3",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [
+        "Details are now under Warming centres.",
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review."
+      ],
       "asExpected": true
     },
     {
@@ -310,6 +332,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -325,6 +348,10 @@
       "got": "CANNOT ASSESS",
       "rule": "missing",
       "evidence": null,
+      "newText": [
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review."
+      ],
       "asExpected": true
     },
     {
@@ -344,6 +371,10 @@
         "section": "5",
         "text": "This section was withdrawn pending review."
       },
+      "newText": [
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review."
+      ],
       "asExpected": true
     },
     {
@@ -363,6 +394,7 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -382,6 +414,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -401,6 +434,7 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -420,6 +454,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -439,6 +474,7 @@
         "section": "3",
         "text": "Early results suggest the new sand mix may reduce falls on ramps."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -458,6 +494,7 @@
         "section": "3",
         "text": "Early results suggest the new sand mix may reduce falls on ramps."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -477,6 +514,7 @@
         "section": "2",
         "text": "The work cost $18,500 in total."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -496,6 +534,7 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -515,6 +554,9 @@
         "section": "2",
         "text": "Repairs will finish by March 31."
       },
+      "newText": [
+        "Repairs will finish by March 31."
+      ],
       "asExpected": true
     },
     {
@@ -534,6 +576,9 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 40 ramps checked in November."
       },
+      "newText": [
+        "Inspectors found damage at 3 of the 40 ramps checked in November."
+      ],
       "asExpected": true
     },
     {
@@ -553,6 +598,9 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 28 ramps checked in October."
       },
+      "newText": [
+        "Inspectors found damage at 3 of the 28 ramps checked in October."
+      ],
       "asExpected": true
     },
     {
@@ -572,6 +620,9 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with the five-year average."
       },
+      "newText": [
+        "The city reduced road salt use by 18 percent compared with the five-year average."
+      ],
       "asExpected": true
     },
     {
@@ -591,6 +642,9 @@
         "section": "1",
         "text": "Crews cleared about 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [
+        "Crews cleared about 412 km of arterial roads within 12 hours of the December 18 storm."
+      ],
       "asExpected": true
     },
     {
@@ -610,6 +664,11 @@
         "section": "2",
         "text": "The city reduced road salt use by 8 percent compared with last winter."
       },
+      "newText": [
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review.",
+        "Correction, December 29: an earlier version said \"The city reduced road salt use by 18 percent compared with last winter.\""
+      ],
       "asExpected": true
     },
     {
@@ -629,6 +688,9 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [
+        "Correction, December 29: an earlier version gave the wrong phone number for the warming centres."
+      ],
       "asExpected": true
     },
     {
@@ -648,6 +710,9 @@
         "section": "5",
         "text": "This section was withdrawn on December 29 after an error in the complaint count."
       },
+      "newText": [
+        "This section was withdrawn on December 29 after an error in the complaint count."
+      ],
       "asExpected": true
     },
     {
@@ -667,6 +732,9 @@
         "section": "1",
         "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
       },
+      "newText": [
+        "The first storm came early."
+      ],
       "asExpected": true
     },
     {
@@ -686,6 +754,9 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
       },
+      "newText": [
+        "Maplewood has 218 ramps in all."
+      ],
       "asExpected": true
     },
     {
@@ -705,6 +776,7 @@
         "section": "3",
         "text": "Early results suggest the new sand mix may reduce falls on ramps."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -724,6 +796,7 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -743,6 +816,7 @@
         "section": "3",
         "text": "All 14 community warming centres opened on schedule in December."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -762,6 +836,7 @@
         "section": "1",
         "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
       },
+      "newText": [],
       "asExpected": true
     },
     {
@@ -781,6 +856,9 @@
         "section": "2",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [
+        "Correction, December 29: the road salt figure in section 2 should read 8 percent."
+      ],
       "asExpected": true
     },
     {
@@ -800,6 +878,12 @@
         "section": "5",
         "text": "The city reduced road salt use by 18 percent compared with last winter."
       },
+      "newText": [
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review.",
+        "An earlier version of this report was wrong about road salt.",
+        "It read as follows."
+      ],
       "asExpected": true
     },
     {
@@ -815,6 +899,11 @@
       "got": "EXPIRED",
       "rule": "changed",
       "evidence": null,
+      "newText": [
+        "The city reduced road salt use by 8 percent compared with last winter.",
+        "This section was withdrawn pending review.",
+        "A new version will follow in January."
+      ],
       "asExpected": true
     }
   ]

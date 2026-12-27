@@ -156,6 +156,7 @@ footer { margin-top: 2rem; color: var(--soft); font-size: .9rem; }
   .bar-row b { font-size: .68rem; }
   .bars { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .bars .bar-label { font-size: .85rem; }
+  .downloads p { flex-basis: 100%; }
   .downloads .secondary { flex: 1; }
   .case summary { grid-template-columns: 2.6em minmax(0, 1fr); }
   .case-got, .case summary .target { grid-column: 2; text-align: left; }

@@ -21,17 +21,21 @@ export interface CaseResult {
   rule: string;
   /** The sentence found, the withdrawal notice, or the closest sentence. */
   evidence: { label: string; section: string | null; text: string } | null;
+  /** For a revision: sentences in the new version that the original doesn't have. */
+  newText: string[];
   /** For a known limit only: what a careful reader would say instead. */
   reader: string | null;
 }
 
+type Outcome = Pick<CaseResult, 'got' | 'rule' | 'evidence' | 'newText'>;
+
 const evidence = (label: string, s: Sentence | null) => (s ? { label, section: s.section, text: s.text } : null);
 
-function runQuote(quote: string, report: string): Pick<CaseResult, 'got' | 'rule' | 'evidence'> {
+function runQuote(quote: string, report: string): Outcome {
   const check = checkQuote(quote, parseReport(report));
   return check.status === 'QUOTE VERIFIED'
-    ? { got: check.status, rule: 'exact sentence', evidence: evidence('The same sentence in the report', check.sentence) }
-    : { got: check.status, rule: check.reason, evidence: evidence('Closest sentence in the report, for context only', check.closest) };
+    ? { got: check.status, rule: 'exact sentence', evidence: evidence('The same sentence in the report', check.sentence), newText: [] }
+    : { got: check.status, rule: check.reason, evidence: evidence('Closest sentence in the report, for context only', check.closest), newText: [] };
 }
 
 const EVIDENCE = {
@@ -42,14 +46,17 @@ const EVIDENCE = {
   changed: 'Closest sentence in the new version, for context only',
 };
 
-function runRevision(id: string, quote: string, report: string, revised: string): Pick<CaseResult, 'got' | 'rule' | 'evidence'> {
-  const check = checkQuote(quote, parseReport(report));
+function runRevision(id: string, quote: string, report: string, revised: string): Outcome {
+  const original = parseReport(report);
+  const check = checkQuote(quote, original);
   if (check.status !== 'QUOTE VERIFIED') throw new Error(`${id} starts from a quote that isn't in the original.`);
-  const result = assess(check.sentence, parseReport(revised));
-  return { got: result.status, rule: result.reason, evidence: evidence(EVIDENCE[result.reason], result.sentence) };
+  const next = parseReport(revised);
+  const result = assess(check.sentence, next);
+  const newText = next.sentences.map((s) => s.text).filter((text) => !original.sentences.some((s) => s.text === text));
+  return { got: result.status, rule: result.reason, evidence: evidence(EVIDENCE[result.reason], result.sentence), newText };
 }
 
-const finish = (base: Omit<CaseResult, 'got' | 'rule' | 'evidence' | 'asExpected'>, run: Pick<CaseResult, 'got' | 'rule' | 'evidence'>): CaseResult => ({
+const finish = (base: Omit<CaseResult, keyof Outcome | 'asExpected'>, run: Outcome): CaseResult => ({
   ...base,
   ...run,
   asExpected: run.got === base.expected,

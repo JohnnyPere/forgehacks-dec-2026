@@ -19,6 +19,9 @@ describe('known limits', () => {
     expect(c.got).toBe(c.expected);
     expect(c.reader).toBeTruthy();
   });
+  it('shows the correction note behind a miss', () => {
+    expect(limits.find((c) => c.id === 'L5')?.newText).toEqual(['Correction, December 29: the road salt figure in section 2 should read 8 percent.']);
+  });
   it('never counts one as passed', () => {
     const board = scoreboard(readSummary(SUMMARY));
     expect([...board.adversarial, ...board.set2].reduce((n, s) => n + s.of, 0)).toBe(set1.length + set2.length);

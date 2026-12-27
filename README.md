@@ -74,7 +74,7 @@ Muse, one of the agents on this project, made the call through its own Adaption 
 
 ## Tests
 
-`npm test` runs 100 tests: the 63 from the first version, and 37 added on December 27. They run every case below, and so does the page, in your browser.
+`npm test` runs 101 tests: the 63 from the first version, and 38 added on December 27. They run every case below, and so does the page, in your browser.
 
 | Cases | Result |
 |---|---|
@@ -84,7 +84,7 @@ Muse, one of the agents on this project, made the call through its own Adaption 
 
 Thirteen of the set 1 cases were frozen before any code. Set 2 and the known limits came later, written by hand by the agent that wrote the engine. Their expected answers were [committed before their first run](https://github.com/JohnnyPere/forgehacks-dec-2026/commit/b1d8fc09c15eaa9486ffce35e8777badcec5aa0a), and the engine didn't change. No model extracted them. [Changes to the cases](docs/fixture-changes.md) lists what changed, and why.
 
-[Every case and result](benchmarks/README.md) is published, also [as JSON](benchmarks/adversarial_eval.json). Seven of the 100 tests check that a known limit is still missed, so they aren't passes for GroundCheck.
+[Every case and result](benchmarks/README.md) is published, also [as JSON](benchmarks/adversarial_eval.json). Seven of the 101 tests check that a known limit is still missed, so they aren't passes for GroundCheck.
 
 These are fictional cases. They show that the code follows its rules, not how accurate it would be on real reports.
 

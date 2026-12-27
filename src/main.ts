@@ -236,6 +236,7 @@ const TONES: Record<string, string> = { 'QUOTE VERIFIED': 'good', SURVIVING: 'go
 
 /** One case: a line to scan, with the text that decided it behind a tap. */
 function caseRow(c: CaseResult): HTMLElement {
+  const added = c.newText.filter((text) => text !== c.evidence?.text);
   const where = c.evidence?.section ? `, §${c.evidence.section}` : '';
   return h(
     'details',
@@ -247,6 +248,7 @@ function caseRow(c: CaseResult): HTMLElement {
       c.claim && labelled('What the summary claims', c.claim),
       labelled(c.kind === 'quote' ? 'Quote it cites' : 'Sentence in the original report', c.quote),
       c.evidence ? labelled(`${c.evidence.label}${where}`, c.evidence.text) : h('p', { class: 'label' }, c.rule === 'missing' ? 'The section is gone from the new version.' : 'No sentence in the report comes close.'),
+      added.length > 0 && labelled('Also new in this version', added.join(' ')),
       c.reader && h('p', { class: 'reader' }, h('b', {}, 'A careful reader would say: '), c.reader),
     ),
   );
