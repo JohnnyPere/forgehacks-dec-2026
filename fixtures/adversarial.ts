@@ -14,18 +14,20 @@ export interface MatcherCase {
 export interface RevisionCase {
   id: string;
   name: string;
+  /** The original report. The Maplewood demo report unless another is given. */
+  report?: string;
   /** The sentence verified in the original report. */
   quote: string;
   revised: string;
   expected: Status;
 }
 
-const SNOW = 'Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.';
-const SALT = 'The city reduced road salt use by 18 percent compared with last winter.';
-const PILOT = 'The overnight parking ban pilot cut noise complaints by a third.';
+export const SNOW = 'Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.';
+export const SALT = 'The city reduced road salt use by 18 percent compared with last winter.';
+export const PILOT = 'The overnight parking ban pilot cut noise complaints by a third.';
 
 /** Replaces text that must be there, so a typo here can't quietly weaken a case. */
-function edit(text: string, from: string, to: string): string {
+export function edit(text: string, from: string, to: string): string {
   if (!text.includes(from)) throw new Error(`Fixture text not found: ${from}`);
   return text.replace(from, to);
 }

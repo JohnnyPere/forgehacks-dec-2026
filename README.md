@@ -20,7 +20,17 @@ A community newsroom shares an AI summary of a city report. A week later the cit
 
 A new headline, a reworded introduction or a renamed heading changes nothing.
 
-On the page, press **Publish the correction**, then edit the corrected report yourself and watch the claims respond.
+On the page, switch between **Before the correction** and **After the correction** to see what changed for each claim. Then edit the corrected report yourself and watch the claims respond.
+
+## Use it as a release gate
+
+Download the verdicts from the page as JSON or Markdown, made in your browser. Attach them to a pull request, a briefing or a filing before it goes out:
+
+```sh
+# Fails unless every claim survived the correction. The demo fails, as it should.
+jq -e 'all(.claims[]; .status == "SURVIVING")' groundcheck-after-the-correction.json
+gh pr comment <number> --body-file groundcheck-after-the-correction.md
+```
 
 ## AI proposes, code decides
 
@@ -64,14 +74,25 @@ Muse, one of the agents on this project, made the call through its own Adaption 
 
 ## Tests
 
-`npm test` runs 63 tests. They include 12 quotes and 5 revisions built to fool the checker, with expected answers fixed before the code was written. [Changes from the frozen fixture pack](docs/fixture-changes.md) lists the one answer that changed, and why. The page runs the same cases in your browser and shows the counts.
+`npm test` runs 101 tests: the 63 from the first version, and 38 added on December 27. They run every case below, and so does the page, in your browser.
+
+| Cases | Result |
+|---|---|
+| Set 1: 12 quotes and 5 revisions built to fool the checker | 17 of 17 as expected |
+| Set 2: shifted dates, swapped totals, dropped hedges, correction notes and clean matches | 18 of 18 as expected |
+| Known limits: problems we predicted it would miss | 7 of 7 missed |
+
+Thirteen of the set 1 cases were frozen before any code. Set 2 and the known limits came later, written by hand by the agent that wrote the engine. Their expected answers were [committed before their first run](https://github.com/JohnnyPere/forgehacks-dec-2026/commit/b1d8fc09c15eaa9486ffce35e8777badcec5aa0a), and the engine didn't change. No model extracted them. [Changes to the cases](docs/fixture-changes.md) lists what changed, and why.
+
+[Every case and result](benchmarks/README.md) is published, also [as JSON](benchmarks/adversarial_eval.json). Seven of the 101 tests check that a known limit is still missed, so they aren't passes for GroundCheck.
 
 These are fictional cases. They show that the code follows its rules, not how accurate it would be on real reports.
 
 ## Limits
 
-- QUOTE VERIFIED means the sentence exists. It doesn't mean the sentence supports the claim.
-- SURVIVING means the quoted support is unchanged. A correction elsewhere in the report could still undermine the claim.
+- QUOTE VERIFIED means the sentence exists. It doesn't mean the sentence supports the claim. A claim can cite a real sentence and still drop its "may", or change its dates or totals.
+- SURVIVING means the quoted support is unchanged. A correction elsewhere in the report could still undermine the claim, such as a note at the end that leaves the old sentence in place.
+- A withdrawal notice with a second sentence after it isn't recognized, so its claims show EXPIRED, not CANNOT ASSESS.
 - A typo fix expires a claim, because the code doesn't guess which edits matter.
 - The demo reads plain text with sections numbered like "§2 Road salt". Real reports would need an importer.
 - Maplewood, its report and the summary are fictional. The summary was written for the demo, with one invented quote on purpose.
