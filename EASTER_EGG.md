@@ -7,3 +7,5 @@ GroundCheck v2 checks quotes in AI summaries against the reports behind them. v3
 Attention was all you needed in 2017. Knowing when the science changed is all you need now.
 
 GroundCheck v3 — Open Agentic Web Challenge, January 11, 2027.
+
+And one for T., who makes all of this worth building. Kisses delivered in person.
