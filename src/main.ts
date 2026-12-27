@@ -1,13 +1,12 @@
 import './style.css';
 import { MATCHER_CASES, REVISION_CASES } from '../fixtures/adversarial';
 import { REPORTS, SUMMARY } from './data';
-import { loadRecording, parseReport, standIn, type Extraction, type RejectReason } from './engine';
+import recording from '../scripts/groundcheck-recording.json';
+import { loadRecording, parseReport, type RejectReason } from './engine';
 import { review, runMatcherCase, runRevisionCase, scoreboard, type ReviewedClaim, type Score } from './scoreboard';
 import { h, markNewWords } from './ui';
 
-const files = import.meta.glob('../fixtures/recording.json', { eager: true, import: 'default' });
-const recording = Object.values(files)[0];
-const extraction: Extraction = recording ? loadRecording(recording, SUMMARY) : standIn(SUMMARY);
+const extraction = loadRecording(recording, SUMMARY);
 const original = parseReport(REPORTS.v1);
 
 type View = 'original' | 'corrected' | 'cosmetic';
@@ -165,17 +164,14 @@ function renderReport() {
 }
 
 function provenance(): HTMLElement {
-  if (!extraction.recorded) {
-    return h('p', { class: 'provenance stand-in' }, h('strong', {}, 'Test fixture. '), 'There is no recorded Adaption run yet, so these claims are read straight from the summary.');
-  }
-  const when = new Date(extraction.requestedAt!);
+  const when = new Date(extraction.requestedAt);
   const date = new Intl.DateTimeFormat('en-CA', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Toronto' }).format(when);
   return h(
     'p',
     { class: 'provenance' },
     h('strong', {}, 'Recorded run. '),
     `Adaption's ${extraction.model} copied these claims and quotes out of the summary on `,
-    h('time', { datetime: extraction.requestedAt! }, `${date} ET`),
+    h('time', { datetime: extraction.requestedAt }, `${date} ET`),
     '. This page replays that output and never calls a model.',
   );
 }

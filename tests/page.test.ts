@@ -27,6 +27,12 @@ describe('page', () => {
     expect(document.body.textContent).toContain('written for this demo with one invented quote');
     expect(document.body.textContent).toContain("It doesn't mean the sentence supports the claim.");
   });
+  it('says the claims are a recorded run, with its model and time', () => {
+    const note = document.body.textContent;
+    expect(note).toContain('Recorded run.');
+    expect(note).toContain('qwen3.5-397b');
+    expect(note).toContain('Dec 26, 2026');
+  });
   it('updates every claim when the correction is published', () => {
     press('Publish the correction');
     expect(statuses()).toEqual(CORRECTED);

@@ -49,13 +49,22 @@ The model never decides a status and never reports a position in the text. Every
 
 ## The AI part
 
-One real call to Adaption's API extracts the claims. The output, model name and time are saved, and the page replays them. The page itself never calls a model. **That run isn't in the repository yet, so the page currently labels its claims as a test fixture.**
+One real call to Adaption's API extracted the claims. The page replays [its saved output](scripts/groundcheck-recording.json) and never calls a model itself.
 
-The script behind it, `scripts/groundcheck-extract.mjs`, makes a single call with a 15 second limit and no retries. It asks for a strict JSON format, then refuses to save the result unless every claim and quote is an exact copy of the summary. That matters most for the fourth claim. Its quote is invented, and a helpful model might quietly replace it with a real sentence.
+| Recorded run | |
+|---|---|
+| Model | `qwen3.5-397b`, through Adaption's chat completions API |
+| Time | December 26, 2026, 5:54 PM ET |
+| Took | 17.9 seconds |
+| Result | 4 of 4 claims and quotes copied exactly |
+
+The fourth claim matters most. Its quote is invented, and a helpful model might quietly replace it with a real sentence. This one didn't.
+
+Muse, one of the agents on this project, made the call through its own Adaption connection. It sent the instructions and summary in `scripts/groundcheck-extract.mjs`, which you can use to repeat the run with your own key. The script makes one call with no retries, asks for a strict JSON format, and saves nothing as a recorded run unless every claim and quote is an exact copy. It also stops after 15 seconds, a limit the recorded run went past. The page repeats the exact-copy check when it loads.
 
 ## Tests
 
-`npm test` runs 62 tests. They include 12 quotes and 5 revisions built to fool the checker, with expected answers fixed before the code was written. [Changes from the frozen fixture pack](docs/fixture-changes.md) lists the one answer that changed, and why. The page runs the same cases in your browser and shows the counts.
+`npm test` runs 63 tests. They include 12 quotes and 5 revisions built to fool the checker, with expected answers fixed before the code was written. [Changes from the frozen fixture pack](docs/fixture-changes.md) lists the one answer that changed, and why. The page runs the same cases in your browser and shows the counts.
 
 These are fictional cases. They show that the code follows its rules, not how accurate it would be on real reports.
 
