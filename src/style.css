@@ -148,7 +148,7 @@ footer { margin-top: 2rem; color: var(--soft); font-size: .9rem; }
   .lede { font-size: .95rem; }
   .tabs button { min-height: 2.4rem; }
 }
-@media (max-width: 30rem) {
+@media (max-width: 34rem) {
   .tabs { width: 100%; }
   .tabs button { flex: 1; padding: .3rem .4rem; }
   .tabs button { font-size: .85rem; line-height: 1.2; }
@@ -157,6 +157,8 @@ footer { margin-top: 2rem; color: var(--soft); font-size: .9rem; }
   .bars { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .bars .bar-label { font-size: .85rem; }
   .downloads .secondary { flex: 1; }
+  .case summary { grid-template-columns: 2.6em minmax(0, 1fr); }
+  .case-got, .case summary .target { grid-column: 2; text-align: left; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .changed .status { animation: land .45s cubic-bezier(.2, .9, .3, 1); }
