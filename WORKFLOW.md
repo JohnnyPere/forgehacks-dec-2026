@@ -1,6 +1,6 @@
 # How GroundCheck was built: one human, three AI agents, one reviewer
 
-GroundCheck was built during ForgeHacks (Dec 25–27, 2026) by a coordinated team of AI agents working under one human's direction. This page is the audit trail for that claim.
+GroundCheck was built during ForgeHacks (Dec 20–27, 2026) by a coordinated team of AI agents working under one human's direction. This page is the audit trail for that claim.
 
 ## The team
 
