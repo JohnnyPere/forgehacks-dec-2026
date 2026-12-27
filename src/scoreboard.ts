@@ -1,4 +1,5 @@
 import { MATCHER_CASES, REVISION_CASES } from '../fixtures/adversarial';
+import { runCases, type CaseResult } from './cases';
 import { REPORTS } from './data';
 import { assess, checkQuote, parseReport, type Claim, type Report, type Status } from './engine';
 
@@ -27,22 +28,18 @@ export function runMatcherCase(c: (typeof MATCHER_CASES)[number]) {
 }
 
 export function runRevisionCase(c: (typeof REVISION_CASES)[number]): Status {
-  const check = checkQuote(c.quote, parseReport(REPORTS.v1));
+  const check = checkQuote(c.quote, parseReport(c.report ?? REPORTS.v1));
   if (check.status !== 'QUOTE VERIFIED') throw new Error(`${c.id} starts from a quote that isn't in the original.`);
   return assess(check.sentence, parseReport(c.revised)).status;
 }
 
 /** Runs everything now, on the real engine. Nothing here is a stored result. */
-export function scoreboard(claims: Claim[]): { demo: Score[]; adversarial: Score[] } {
+export function scoreboard(claims: Claim[], cases = runCases()): { demo: Score[]; adversarial: Score[]; set2: Score[]; limits: Score[] } {
   const original = parseReport(REPORTS.v1);
   const corrected = review(claims, original, parseReport(REPORTS.v2));
   const cosmetic = review(claims, original, parseReport(REPORTS.cosmetic));
   const reassessed = corrected.filter((c) => c.assessment);
   const withStatus = (status: Status) => reassessed.filter((c) => c.assessment!.status === status).length;
-
-  const mustReject = MATCHER_CASES.filter((c) => c.expected === 'NOT VERIFIED');
-  const mustAccept = MATCHER_CASES.filter((c) => c.expected === 'QUOTE VERIFIED');
-  const wrong = (cases: typeof MATCHER_CASES) => cases.filter((c) => runMatcherCase(c) !== c.expected).length;
 
   return {
     demo: [
@@ -58,10 +55,18 @@ export function scoreboard(claims: Claim[]): { demo: Score[]; adversarial: Score
         target: 0,
       },
     ],
-    adversarial: [
-      { label: 'Bad quotes wrongly accepted', count: wrong(mustReject), of: mustReject.length, target: 0 },
-      { label: 'Good quotes wrongly rejected', count: wrong(mustAccept), of: mustAccept.length, target: 0 },
-      { label: 'Revisions wrongly judged', count: REVISION_CASES.filter((c) => runRevisionCase(c) !== c.expected).length, of: REVISION_CASES.length, target: 0 },
-    ],
+    adversarial: tallies(cases.set1),
+    set2: tallies(cases.set2),
+    // A known limit is a miss we predicted. It is counted as a miss.
+    limits: [{ label: 'Known limits it missed, as predicted', count: cases.limits.filter((c) => c.asExpected).length, of: cases.limits.length, target: cases.limits.length }],
   };
+}
+
+function tallies(cases: CaseResult[]): Score[] {
+  const row = (label: string, group: CaseResult[]): Score => ({ label, count: group.filter((c) => !c.asExpected).length, of: group.length, target: 0 });
+  return [
+    row('Bad quotes wrongly accepted', cases.filter((c) => c.expected === 'NOT VERIFIED')),
+    row('Good quotes wrongly rejected', cases.filter((c) => c.expected === 'QUOTE VERIFIED')),
+    row('Revisions wrongly judged', cases.filter((c) => c.kind === 'revision')),
+  ];
 }

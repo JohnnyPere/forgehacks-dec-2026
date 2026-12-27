@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeAll, describe, expect, it } from 'vitest';
 
-const statuses = () => [...document.querySelectorAll('.status')].map((el) => el.textContent);
+const statuses = () => [...document.querySelectorAll('.card .status')].map((el) => el.textContent);
 const press = (label: string) => {
   const button = [...document.querySelectorAll('button')].find((b) => b.textContent === label);
   if (!button) throw new Error(`No button "${label}"`);
@@ -55,7 +55,42 @@ describe('page', () => {
   });
   it('shows every scoreboard row as expected', () => {
     expect(document.querySelectorAll('.missed')).toHaveLength(0);
-    expect(document.querySelectorAll('.boards tr')).toHaveLength(9);
-    expect(document.querySelectorAll('.cases tr')).toHaveLength(17);
+    expect(document.querySelectorAll('.boards tr')).toHaveLength(13);
+    expect(document.querySelectorAll('.case')).toHaveLength(42);
+  });
+  it('shows what the correction did to each claim, under the headline', () => {
+    press('Before the correction');
+    expect(document.querySelector('.badges')?.textContent).toBe('3 of 4 quotes verified 1 of 4 not verified');
+    press('After the correction');
+    expect(document.querySelector('.badges')?.textContent).toBe('1 of 3 surviving 1 of 3 expired 1 of 3 cannot assess');
+    expect([...document.querySelectorAll('.change-text')].map((el) => el.textContent)).toEqual(['§1 kept its sentence', '§2 changed: 18 → 8', '§5 was withdrawn', 'Its quote was never in the report']);
+  });
+  it('keeps the bars, rows and cards in step while the report is edited', () => {
+    type(box().value.replace('412 km', '413 km'));
+    expect(document.querySelector('.change-text')?.textContent).toBe('§1 changed: 412 → 413');
+    expect(document.querySelector('.bars > div .expired')?.textContent).toBe('Claim 1 EXPIRED');
+    press('Undo my edits');
+  });
+  it('lists every claim without an answer, with its reason', () => {
+    const open = [...document.querySelectorAll('.uncertain-list li')].map((el) => el.textContent);
+    expect(open).toHaveLength(2);
+    expect(open[0]).toContain('The city withdrew §5.');
+    expect(open[1]).toContain('Its quote was never in the report');
+  });
+  it('says what the score does not mean, and shows the known limits apart', () => {
+    expect(document.querySelector('.trust')?.textContent).toContain('35 of 35 came out as expected, and 7 more show known limits');
+    expect(document.querySelector('.trust')?.textContent).toContain("isn't a measure of accuracy on real reports");
+    expect(document.querySelectorAll('.case .reader')).toHaveLength(7);
+  });
+  it('downloads the verdicts on screen', () => {
+    const saved: string[] = [];
+    URL.createObjectURL = () => 'blob:x';
+    URL.revokeObjectURL = () => {};
+    HTMLAnchorElement.prototype.click = function () {
+      saved.push(this.download);
+    };
+    press('Download JSON');
+    press('Download Markdown');
+    expect(saved).toEqual(['groundcheck-after-the-correction.json', 'groundcheck-after-the-correction.md']);
   });
 });

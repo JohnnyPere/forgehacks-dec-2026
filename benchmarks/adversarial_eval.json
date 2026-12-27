@@ -1,0 +1,821 @@
+{
+  "name": "GroundCheck adversarial cases",
+  "about": [
+    "Every report, claim and quote is fictional and written by us. No model extracted them, and no model was called to run them.",
+    "The deterministic engine that runs on the page gave every result here.",
+    "Set 1: 13 of its 17 cases were frozen on Dec 25, 2026, before any code. docs/fixture-changes.md lists what changed.",
+    "Set 2 and the known limits were written on Dec 27, 2026, after the engine, by the agent that wrote the engine. Their expected answers were committed before their first run.",
+    "A known limit is a case GroundCheck gets wrong or cannot judge. For these, \"expected\" is the wrong or incomplete answer we predicted, and \"reader\" is what a careful reader would say. They never count as passed.",
+    "These counts show that the code follows its rules. They are not a measure of accuracy on real reports."
+  ],
+  "totals": {
+    "Set 1": {
+      "cases": 17,
+      "asExpected": 17
+    },
+    "Set 2": {
+      "cases": 18,
+      "asExpected": 18
+    },
+    "scored": {
+      "cases": 35,
+      "asExpected": 35
+    },
+    "knownLimits": {
+      "cases": 7,
+      "missedAsPredicted": 7
+    }
+  },
+  "cases": [
+    {
+      "id": "M1",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "\"8 percent\" hiding inside \"18 percent\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "8 percent compared with last winter.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "fragment",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M2",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "A sentence the report never said",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The city guarantees plowing within 6 hours.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "4",
+        "text": "Crews aim to begin residential plowing within 6 hours of a storm's end."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M3",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "A shifted decimal, 1.8 for 18",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The city reduced road salt use by 1.8 percent compared with last winter.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M4",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "Two real sentences stitched into one quote",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm. The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "several-sentences",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M5",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "The corrected sentence, checked against the original",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The city reduced road salt use by 8 percent compared with last winter.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M6",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "A non-breaking space in \"412 km\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M7",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "Curly quotation marks around it and a line wrap",
+      "kind": "quote",
+      "claim": null,
+      "quote": "“The city reduced road salt\nuse by 18 percent compared with last winter.”",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M8",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "Changed letter case",
+      "kind": "quote",
+      "claim": null,
+      "quote": "the overnight parking ban pilot cut noise complaints by a third.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "letter-case",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "5",
+        "text": "The overnight parking ban pilot cut noise complaints by a third."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M9",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "A missing final period",
+      "kind": "quote",
+      "claim": null,
+      "quote": "All 14 community warming centres opened on schedule in December",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "3",
+        "text": "All 14 community warming centres opened on schedule in December."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M10",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "A curly apostrophe in \"storm’s\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Crews aim to begin residential plowing within 6 hours of a storm’s end.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "4",
+        "text": "Crews aim to begin residential plowing within 6 hours of a storm's end."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M11",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "Invisible zero-width and soft-hyphen characters",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The over­night park​ing ban pilot cut noise complaints by a third.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "5",
+        "text": "The overnight parking ban pilot cut noise complaints by a third."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "M12",
+      "set": "Set 1",
+      "category": "Quote trap",
+      "name": "Periods inside \"approx.\" and \"12.5\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Snow storage cost approx. $12.5 million this year.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "1",
+        "text": "Snow storage cost approx. $12.5 million this year."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "I1",
+      "set": "Set 1",
+      "category": "Revision",
+      "name": "One word changes, 12 hours to 14",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 14 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "I2",
+      "set": "Set 1",
+      "category": "Revision",
+      "name": "The sentence moves to another section",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "SURVIVING",
+      "reader": null,
+      "got": "SURVIVING",
+      "rule": "moved",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "3",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "I3",
+      "set": "Set 1",
+      "category": "Revision",
+      "name": "Only the heading changes",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "SURVIVING",
+      "reader": null,
+      "got": "SURVIVING",
+      "rule": "unchanged",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "I4",
+      "set": "Set 1",
+      "category": "Revision",
+      "name": "The whole section is gone",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "CANNOT ASSESS",
+      "reader": null,
+      "got": "CANNOT ASSESS",
+      "rule": "missing",
+      "evidence": null,
+      "asExpected": true
+    },
+    {
+      "id": "I5",
+      "set": "Set 1",
+      "category": "Revision",
+      "name": "The section is withdrawn, but its sentence is quoted elsewhere",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The overnight parking ban pilot cut noise complaints by a third.",
+      "expected": "CANNOT ASSESS",
+      "reader": null,
+      "got": "CANNOT ASSESS",
+      "rule": "withdrawn",
+      "evidence": {
+        "label": "The section now says",
+        "section": "5",
+        "text": "This section was withdrawn pending review."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "T1",
+      "set": "Set 2",
+      "category": "Timeframe shift",
+      "name": "The storm moves from December 18 to December 8",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 8 storm.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "T2",
+      "set": "Set 2",
+      "category": "Timeframe shift",
+      "name": "\"Last winter\" becomes \"last year\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last year.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "D1",
+      "set": "Set 2",
+      "category": "Baseline or denominator swap",
+      "name": "3 of 40 ramps becomes 3 of 14",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Inspectors found damage at 3 of the 14 ramps checked in October.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "D2",
+      "set": "Set 2",
+      "category": "Baseline or denominator swap",
+      "name": "18 percent becomes 18 percentage points",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percentage points compared with last winter.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "H1",
+      "set": "Set 2",
+      "category": "Hedge dropped or added",
+      "name": "\"May reduce\" becomes \"reduces\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Early results suggest the new sand mix reduces falls on ramps.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "3",
+        "text": "Early results suggest the new sand mix may reduce falls on ramps."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "H2",
+      "set": "Set 2",
+      "category": "Hedge dropped or added",
+      "name": "The quote leaves out \"Early results suggest\"",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The new sand mix may reduce falls on ramps.",
+      "expected": "NOT VERIFIED",
+      "reader": null,
+      "got": "NOT VERIFIED",
+      "rule": "not-found",
+      "evidence": {
+        "label": "Closest sentence in the report, for context only",
+        "section": "3",
+        "text": "Early results suggest the new sand mix may reduce falls on ramps."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "C1",
+      "set": "Set 2",
+      "category": "Clean match",
+      "name": "An exact quote with \"$18,500\" in it",
+      "kind": "quote",
+      "claim": null,
+      "quote": "The work cost $18,500 in total.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "2",
+        "text": "The work cost $18,500 in total."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "C2",
+      "set": "Set 2",
+      "category": "Clean match",
+      "name": "An exact quote with a line wrap and a double space",
+      "kind": "quote",
+      "claim": null,
+      "quote": "Inspectors found damage at 3 of the 40\nramps  checked in October.",
+      "expected": "QUOTE VERIFIED",
+      "reader": null,
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "T3",
+      "set": "Set 2",
+      "category": "Timeframe shift",
+      "name": "A deadline slips from January 30 to March 31",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Repairs will finish by January 30.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "2",
+        "text": "Repairs will finish by March 31."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "T4",
+      "set": "Set 2",
+      "category": "Timeframe shift",
+      "name": "Same figures, but the inspections were in November",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Inspectors found damage at 3 of the 40 ramps checked in October.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 40 ramps checked in November."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "D3",
+      "set": "Set 2",
+      "category": "Baseline or denominator swap",
+      "name": "3 of 40 ramps is corrected to 3 of 28",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Inspectors found damage at 3 of the 40 ramps checked in October.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 28 ramps checked in October."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "D4",
+      "set": "Set 2",
+      "category": "Baseline or denominator swap",
+      "name": "Still 18 percent, now against a five-year average",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with the five-year average."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "H3",
+      "set": "Set 2",
+      "category": "Hedge dropped or added",
+      "name": "The correction says \"about 412 km\"",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "1",
+        "text": "Crews cleared about 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "P1",
+      "set": "Set 2",
+      "category": "Correction note",
+      "name": "A note quotes the old sentence inside quotation marks",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "EXPIRED",
+      "reader": null,
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": {
+        "label": "Closest sentence in the new version, for context only",
+        "section": "2",
+        "text": "The city reduced road salt use by 8 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "P2",
+      "set": "Set 2",
+      "category": "Correction note",
+      "name": "A note corrects something the claim does not use",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "SURVIVING",
+      "reader": null,
+      "got": "SURVIVING",
+      "rule": "unchanged",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "P3",
+      "set": "Set 2",
+      "category": "Correction note",
+      "name": "A withdrawal notice that gives a date and a reason",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The overnight parking ban pilot cut noise complaints by a third.",
+      "expected": "CANNOT ASSESS",
+      "reader": null,
+      "got": "CANNOT ASSESS",
+      "rule": "withdrawn",
+      "evidence": {
+        "label": "The section now says",
+        "section": "5",
+        "text": "This section was withdrawn on December 29 after an error in the complaint count."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "C3",
+      "set": "Set 2",
+      "category": "Clean match",
+      "name": "A new sentence appears just before the quoted one",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm.",
+      "expected": "SURVIVING",
+      "reader": null,
+      "got": "SURVIVING",
+      "rule": "unchanged",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "1",
+        "text": "Crews cleared 412 km of arterial roads within 12 hours of the December 18 storm."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "C4",
+      "set": "Set 2",
+      "category": "Clean match",
+      "name": "Only the next sentence in the section is corrected",
+      "kind": "revision",
+      "claim": null,
+      "quote": "Inspectors found damage at 3 of the 40 ramps checked in October.",
+      "expected": "SURVIVING",
+      "reader": null,
+      "got": "SURVIVING",
+      "rule": "unchanged",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L1",
+      "set": "Known limits",
+      "category": "Hedge dropped or added",
+      "name": "A cautious finding is claimed as certain",
+      "kind": "quote",
+      "claim": "The new sand mix prevents falls on ramps.",
+      "quote": "Early results suggest the new sand mix may reduce falls on ramps.",
+      "expected": "QUOTE VERIFIED",
+      "reader": "The quote is real, but it only says \"may reduce\", so it does not support the claim.",
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "3",
+        "text": "Early results suggest the new sand mix may reduce falls on ramps."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L2",
+      "set": "Known limits",
+      "category": "Baseline or denominator swap",
+      "name": "The claim changes what the figure is compared with",
+      "kind": "quote",
+      "claim": "Road salt use is down 18 percent since 2020.",
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "QUOTE VERIFIED",
+      "reader": "The quote is real, but it compares with last winter, not 2020.",
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L3",
+      "set": "Known limits",
+      "category": "Timeframe shift",
+      "name": "The claim stretches one month to a whole winter",
+      "kind": "quote",
+      "claim": "All 14 warming centres will stay open all winter.",
+      "quote": "All 14 community warming centres opened on schedule in December.",
+      "expected": "QUOTE VERIFIED",
+      "reader": "The quote is real, but it only covers opening in December.",
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "3",
+        "text": "All 14 community warming centres opened on schedule in December."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L4",
+      "set": "Known limits",
+      "category": "Baseline or denominator swap",
+      "name": "The claim uses the wrong total",
+      "kind": "quote",
+      "claim": "Only 3 of Maplewood's 212 ramps are damaged.",
+      "quote": "Inspectors found damage at 3 of the 40 ramps checked in October.",
+      "expected": "QUOTE VERIFIED",
+      "reader": "The quote is real, but only 40 ramps were checked.",
+      "got": "QUOTE VERIFIED",
+      "rule": "exact sentence",
+      "evidence": {
+        "label": "The same sentence in the report",
+        "section": "1",
+        "text": "Inspectors found damage at 3 of the 40 ramps checked in October."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L5",
+      "set": "Known limits",
+      "category": "Correction note",
+      "name": "A note corrects the figure, and the old sentence stays in place",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "SURVIVING",
+      "reader": "EXPIRED. The note says that the figure is wrong.",
+      "got": "SURVIVING",
+      "rule": "unchanged",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "2",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L6",
+      "set": "Known limits",
+      "category": "Correction note",
+      "name": "A note repeats the old sentence as a sentence of its own",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The city reduced road salt use by 18 percent compared with last winter.",
+      "expected": "SURVIVING",
+      "reader": "EXPIRED. The sentence is only there as an example of the error.",
+      "got": "SURVIVING",
+      "rule": "moved",
+      "evidence": {
+        "label": "The same sentence in the new version",
+        "section": "5",
+        "text": "The city reduced road salt use by 18 percent compared with last winter."
+      },
+      "asExpected": true
+    },
+    {
+      "id": "L7",
+      "set": "Known limits",
+      "category": "Correction note",
+      "name": "A withdrawal notice with a second sentence after it",
+      "kind": "revision",
+      "claim": null,
+      "quote": "The overnight parking ban pilot cut noise complaints by a third.",
+      "expected": "EXPIRED",
+      "reader": "CANNOT ASSESS. The section was withdrawn, and nothing contradicts the claim.",
+      "got": "EXPIRED",
+      "rule": "changed",
+      "evidence": null,
+      "asExpected": true
+    }
+  ]
+}
