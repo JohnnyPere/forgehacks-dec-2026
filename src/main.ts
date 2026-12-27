@@ -128,7 +128,7 @@ function renderBreakdown(now: Verdict[]) {
       h(
         'li',
         {},
-        h('button', { type: 'button', class: 'change', click: () => jump(i) }, h('span', { class: 'number' }, String(i + 1)), h('span', { class: 'change-text' }, v.change, v.words && ': ', v.words && h('span', { class: 'swap' }, h('del', {}, v.words.before), ' → ', h('ins', {}, v.words.after))), chip(v.status, v.tone)),
+        h('button', { type: 'button', class: 'change', click: () => jump(i) }, h('span', { class: 'number' }, String(i + 1)), h('span', { class: 'change-cell' }, h('span', { class: 'change-text' }, v.change, v.words && ': ', v.words && h('span', { class: 'swap' }, h('del', {}, v.words.before), ' → ', h('ins', {}, v.words.after))), h('span', { class: 'change-claim' }, extraction.claims[i]!.claim)), chip(v.status, v.tone)),
       ),
     ),
   );
@@ -225,6 +225,13 @@ function scoreRow(s: Score): HTMLElement {
   return h('tr', { class: met ? '' : 'missed' }, h('th', { scope: 'row' }, s.label), h('td', {}, h('b', {}, String(s.count)), ` of ${s.of}`), h('td', { class: 'target' }, met ? 'as expected' : `expected ${s.target}`));
 }
 
+/** A known limit is a miss, so its row never reads as a pass. */
+function limitRow(s: Score): HTMLElement {
+  const row = scoreRow(s);
+  if (s.count === s.target) row.lastElementChild!.replaceWith(h('td', { class: 'target miss' }, 'all misses'));
+  return row;
+}
+
 const TONES: Record<string, string> = { 'QUOTE VERIFIED': 'good', SURVIVING: 'good', EXPIRED: 'expired', 'CANNOT ASSESS': 'unknown', 'NOT VERIFIED': 'rejected' };
 
 /** One case: a line to scan, with the text that decided it behind a tap. */
@@ -233,7 +240,7 @@ function caseRow(c: CaseResult): HTMLElement {
   return h(
     'details',
     { class: `case${c.asExpected ? '' : ' missed'}` },
-    h('summary', {}, h('span', { class: 'case-id' }, c.id), h('span', { class: 'case-name' }, c.name), chip(c.got, TONES[c.got]!), !c.asExpected && h('span', { class: 'target' }, `expected ${c.expected}`)),
+    h('summary', {}, h('span', { class: 'case-id' }, c.id), h('span', { class: 'case-name' }, c.name), h('span', { class: 'case-got' }, c.reader && h('span', { class: 'miss' }, 'missed, says '), chip(c.got, c.reader ? 'plain' : TONES[c.got]!)), !c.asExpected && h('span', { class: 'target' }, `expected ${c.expected}`)),
     h(
       'div',
       { class: 'case-evidence' },
@@ -247,14 +254,14 @@ function caseRow(c: CaseResult): HTMLElement {
 
 function scores(): HTMLElement {
   const board = scoreboard(extraction.claims, cases);
-  const group = (caption: string, rows: Score[]) => h('table', {}, h('caption', {}, caption), h('tbody', {}, ...rows.map(scoreRow)));
+  const group = (caption: string, rows: Score[], draw = scoreRow) => h('table', {}, h('caption', {}, caption), h('tbody', {}, ...rows.map(draw)));
   const list = (title: string, note: string, results: CaseResult[], open = false) => h('details', { class: 'case-group', open }, h('summary', {}, `${title}: ${results.length} cases`), h('p', {}, note), ...results.map(caseRow));
   return h(
     'section',
     { class: 'scores', 'aria-labelledby': 'scores-title' },
     h('h2', { id: 'scores-title' }, 'Scoreboard'),
     h('p', {}, 'Your browser ran these checks when the page opened. They cover fictional test cases with answers fixed in advance, and they are not a measure of accuracy on real reports.'),
-    h('div', { class: 'boards' }, group('The Maplewood demo', board.demo), group('Set 1: cases built to fool it', board.adversarial), group('Set 2: more traps, added Dec 27', board.set2), group('Known limits, counted apart', board.limits)),
+    h('div', { class: 'boards' }, group('The Maplewood demo', board.demo), group('Set 1: cases built to fool it', board.adversarial), group('Set 2: more traps, added Dec 27', board.set2), group('Known limits, counted apart', board.limits, limitRow)),
     h('p', { class: 'label' }, 'Open a case to see the quotes behind its result.'),
     list('Known limits', "GroundCheck gets these wrong or can't see the problem. A real quote can sit under a claim that it doesn't support. We predicted all of them before running them.", cases.limits, true),
     list('Set 2', 'Shifted dates, swapped totals, dropped hedges, correction notes and clean matches. We wrote them by hand, and no model extracted them.', cases.set2),
@@ -274,7 +281,7 @@ document.getElementById('app')!.append(
   h(
     'section',
     { class: 'breakdown', 'aria-labelledby': 'breakdown-title' },
-    h('h2', { id: 'breakdown-title' }, 'What the correction did to each claim'),
+    h('h2', { id: 'breakdown-title' }, 'Each claim, before and after the correction'),
     h('div', { id: 'badges' }),
     h('div', { class: 'bars' }, h('p', { class: 'bar-label' }, 'Before'), before, h('p', { class: 'bar-label' }, 'After'), after),
     changes,

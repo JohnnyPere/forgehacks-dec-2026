@@ -50,6 +50,8 @@ h1 { font: 700 clamp(1.65rem, 4.4vw, 2.9rem)/1.1 var(--serif); letter-spacing: -
 .change { width: 100%; display: grid; grid-template-columns: 1.4ch minmax(0, 1fr) auto; gap: .7rem; align-items: center; min-height: 2.6rem; padding: .35rem 0; border: 0; border-top: 1px solid var(--line); background: none; text-align: left; cursor: pointer; }
 .change:hover .change-text { text-decoration: underline; text-underline-offset: .2em; }
 .change .status { font-size: .75rem; }
+.change-cell { min-width: 0; display: grid; }
+.change-claim { font-size: .85rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .swap { font-weight: 700; white-space: nowrap; }
 .swap del { color: var(--expired); }
 .swap ins { text-decoration: none; background: var(--marker); padding: .05em .2em; }
@@ -79,6 +81,8 @@ h2 { font-size: 1.15rem; line-height: 1.25; }
 .expired { --tone: var(--expired); }
 .unknown { --tone: var(--unknown); }
 .rejected { --tone: var(--rejected); }
+.plain { background: none; color: var(--ink); border: 1.5px solid var(--ink); }
+.miss, .target.miss { color: var(--expired); font-weight: 600; font-size: .85rem; }
 .claim { font-weight: 600; font-size: 1.05rem; line-height: 1.35; }
 .reason { color: var(--tone); font-size: .95rem; }
 .label { font-size: .8rem; color: var(--soft); }
@@ -113,6 +117,7 @@ td { white-space: nowrap; font-variant-numeric: tabular-nums; }
 td b { font-size: 1.25rem; }
 .target { color: var(--good); font-size: .85rem; padding-right: 0; }
 .missed, .missed .target { color: var(--expired); font-weight: 700; }
+.case-got { text-align: right; }
 .case-group { border-top: 1px solid var(--line); }
 .case-group > p { max-width: 68ch; color: var(--soft); padding-bottom: .6rem; }
 summary { cursor: pointer; font-weight: 600; padding: .7rem 0; }

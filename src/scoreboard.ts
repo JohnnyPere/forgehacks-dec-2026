@@ -58,7 +58,7 @@ export function scoreboard(claims: Claim[], cases = runCases()): { demo: Score[]
     adversarial: tallies(cases.set1),
     set2: tallies(cases.set2),
     // A known limit is a miss we predicted. It is counted as a miss.
-    limits: [{ label: 'Known limits it missed, as predicted', count: cases.limits.filter((c) => c.asExpected).length, of: cases.limits.length, target: cases.limits.length }],
+    limits: [{ label: 'Problems it missed, as we predicted', count: cases.limits.filter((c) => c.asExpected).length, of: cases.limits.length, target: cases.limits.length }],
   };
 }
 

@@ -12,7 +12,7 @@ GroundCheck was built during ForgeHacks (Dec 20–27, 2026) by a coordinated tea
 
 ## The record
 
-- Repository history: PRs #2–#5, all merged Dec 26, 2026. 63 tests passing at freeze.
+- Repository history: PRs #2–#5, all merged Dec 26, 2026. 63 tests passing at freeze. Version 2 followed on Dec 27, 2026: 37 more tests (100 in all), 18 more scored cases and 7 known limits, with the engine unchanged (`benchmarks/README.md`).
 - Coordination: GitHub Issue #1 carries the team's repository issue comments, including the sponsor watch, the timeline change, and the video brief.
 - Design and fixture decisions were frozen before code was written (`docs/fixture-changes.md` records the one expected answer that changed during the build, and why).
 - The demo's AI extraction is a recorded Adaption run, replayed and labelled on the page: `scripts/groundcheck-recording.json`.
