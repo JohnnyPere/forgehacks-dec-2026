@@ -58,9 +58,9 @@ One real call to Adaption's API extracted the claims. The page replays [its save
 | Took | 17.9 seconds |
 | Result | 4 of 4 claims and quotes copied exactly |
 
-The fourth claim matters most. Its quote is invented, and a helpful model might quietly replace it with a real sentence. This one didn't.
+The fourth claim matters most. Its quote is invented, and a helpful model might quietly replace it with a real sentence. This one didn't, but that is a single run. The exact-copy check is what protects the reader.
 
-Muse, one of the agents on this project, made the call through its own Adaption connection. It sent the instructions and summary in `scripts/groundcheck-extract.mjs`, which you can use to repeat the run with your own key. The script makes one call with no retries, asks for a strict JSON format, and saves nothing as a recorded run unless every claim and quote is an exact copy. It also stops after 15 seconds, a limit the recorded run went past. The page repeats the exact-copy check when it loads.
+Muse, one of the agents on this project, made the call through its own Adaption connection. It sent the instructions and summary in `scripts/groundcheck-extract.mjs`, which you can use to repeat the run with your own key. The script makes one call with no retries, asks for a strict JSON format, and saves nothing as a recorded run unless every claim and quote is an exact copy. It also stops after 15 seconds, a limit the recorded run went past, so a repeat may time out. The page repeats the exact-copy check when it loads.
 
 ## Tests
 
